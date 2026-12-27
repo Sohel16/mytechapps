@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API_BASE_URL } from '../config/api'
 import '../styles/Feedback.css'
 
 function FeedbackForm() {
@@ -22,7 +23,7 @@ function FeedbackForm() {
     try {
       if (token) {
         // Logged in user
-        const response = await fetch('http://localhost:5000/api/feedback', {
+        const response = await fetch(`${API_BASE_URL}/api/feedback`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -42,7 +43,7 @@ function FeedbackForm() {
         }
       } else {
         // Guest user
-        const response = await fetch('http://localhost:5000/api/feedback/guest', {
+        const response = await fetch(`${API_BASE_URL}/api/feedback/guest`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, message })
