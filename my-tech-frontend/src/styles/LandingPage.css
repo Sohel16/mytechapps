@@ -102,9 +102,11 @@ body {
   border-radius: 6px;
   border: none;
   cursor: pointer;
+  font: inherit;
 }
 
 .nav .nav-button:hover {
+  color: white;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
@@ -140,106 +142,51 @@ body {
   display: none;
 }
 
-/* ===== HERO SECTION ===== */
-.hero-section {
+.welcome-section {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  min-height: 400px;
+  padding: 5rem 2rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 4rem 2rem;
+  color: #fff;
   text-align: center;
-  position: relative;
-  overflow: hidden;
 }
 
-.hero-section::before {
-  content: '';
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  top: -100px;
-  right: -100px;
-  animation: float 20s ease-in-out infinite;
+.welcome-content {
+  max-width: 650px;
 }
 
-.hero-section::after {
-  content: '';
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 50%;
-  bottom: -50px;
-  left: -50px;
-  animation: float 15s ease-in-out infinite reverse;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-30px);
-  }
-}
-
-.hero-content {
-  position: relative;
-  z-index: 10;
-  max-width: 600px;
-}
-
-.hero-title {
-  font-size: 3rem;
+.welcome-content h1 {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 800;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-  animation: slideUp 0.8s ease-out;
 }
 
-.hero-subtitle {
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
-  opacity: 0.95;
-  animation: slideUp 0.8s ease-out 0.2s both;
+.welcome-content > p:not(.logout-message) {
+  color: #fff;
+  line-height: 1.6;
 }
 
-.cta-button {
+.welcome-button {
+  display: inline-block;
+  margin: 2rem 0 1rem;
   padding: 0.75rem 2rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border: none;
   border-radius: 8px;
-  background-color: white;
-  color: #667eea;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  animation: slideUp 0.8s ease-out 0.4s both;
+  background: #fff;
+  color: #4338ca;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+.welcome-button:hover {
+  background: #eef2ff;
 }
 
-.cta-button:active {
-  transform: translateY(0);
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.welcome-login a {
+  color: #fff;
+  font-weight: 700;
 }
 
 /* ===== TECHNOLOGIES SECTION ===== */
@@ -254,11 +201,21 @@ body {
   margin: 0 auto;
 }
 
+.landing-page .logout-message {
+  margin: 0 auto 2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #166534;
+  text-align: center;
+}
+
 .section-title {
   font-size: 2.5rem;
   font-weight: 800;
   text-align: center;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
   color: var(--text-primary);
 }
 
@@ -277,6 +234,9 @@ body {
 
 /* ===== TECHNOLOGY CARDS ===== */
 .technology-card {
+  display: block;
+  text-align: left;
+  text-decoration: none;
   background-color: var(--surface);
   border-radius: 12px;
   padding: 2rem;
@@ -307,6 +267,11 @@ body {
 
 .technology-card:hover::before {
   left: 0;
+}
+
+.technology-card:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 4px;
 }
 
 .technology-card.active {
@@ -416,14 +381,6 @@ body {
     font-size: 0.9rem;
   }
 
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1rem;
-  }
-
   .section-title {
     font-size: 2rem;
   }
@@ -456,19 +413,8 @@ body {
   .nav {
     gap: 0.75rem;
     font-size: 0.8rem;
-  }
-
-  .hero-title {
-    font-size: 1.5rem;
-  }
-
-  .hero-subtitle {
-    font-size: 0.9rem;
-  }
-
-  .cta-button {
-    padding: 0.5rem 1.5rem;
-    font-size: 0.9rem;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .section-title {

@@ -3,7 +3,8 @@ import { useNavigate, Link } from 'react-router-dom'
 import '../styles/Dashboard.css'
 
 function Dashboard() {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState(null);
+  const [logoutMsg, setLogoutMsg] = useState('')
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
   const token = localStorage.getItem('token')
@@ -26,7 +27,8 @@ function Dashboard() {
   const handleLogout = () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
-    navigate('/')
+    navigate('/', { state: { message: 'You have been logged out.' } });
+
   }
 
   if (loading) {

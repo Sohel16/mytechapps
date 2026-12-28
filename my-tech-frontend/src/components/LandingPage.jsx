@@ -1,43 +1,17 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
+import { technologies } from '../data/technologies'
 import '../styles/LandingPage.css'
 
 function LandingPage() {
-  const [hoveredCard, setHoveredCard] = useState(null)
+  const location = useLocation()
   const navigate = useNavigate()
-  
-  const handleGetStarted = () => {
-    const token = localStorage.getItem('token')
-    if (token) {
-      navigate('/dashboard')
-    } else {
-      navigate('/signup')
-    }
-  }
+  const isLoggedIn = Boolean(localStorage.getItem('token'))
 
-  const technologies = [
-    {
-      id: 1,
-      name: 'React.js',
-      icon: '⚛️',
-      description: 'A JavaScript library for building user interfaces with component-based architecture',
-      color: '#61dafb',
-    },
-    {
-      id: 2,
-      name: 'Node.js',
-      icon: '🟢',
-      description: 'JavaScript runtime built on Chrome V8 engine for building scalable server-side applications',
-      color: '#68a063',
-    },
-    {
-      id: 3,
-      name: 'Python',
-      icon: '🐍',
-      description: 'A versatile programming language for backend development, data science, and automation',
-      color: '#3776ab',
-    },
-  ]
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    navigate('/', { replace: true, state: { message: 'You have been logged out.' } })
+  }
 
   return (
     <div className="landing-page">
@@ -49,66 +23,65 @@ function LandingPage() {
             <span className="logo-text">my-tech</span>
           </div>
           <nav className="nav">
-            <a href="#technologies">Technologies</a>
-            <a href="#about">About</a>
+            {isLoggedIn ? <a href="#technologies">Technologies</a> : <a href="#about">About</a>}
             <Link to="/feedback">Feedback</Link>
-            {localStorage.getItem('token') ? (
+            {isLoggedIn ? (
               <>
                 <span className="nav-user">👤 {JSON.parse(localStorage.getItem('user') || '{}').name || 'User'}</span>
-                <Link to="/dashboard" className="nav-button">Dashboard</Link>
+                <button type="button" className="nav-button" onClick={handleLogout}>Logout</button>
               </>
             ) : (
               <>
                 <Link to="/login" className="nav-button">Login</Link>
+                <Link to="/signup" className="nav-button">Sign Up</Link>
               </>
             )}
           </nav>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <h1 className="hero-title">Welcome to My-Tech</h1>
-          <p className="hero-subtitle">
-            Explore modern technologies and build amazing applications
-          </p>
-          <button className="cta-button" onClick={handleGetStarted}>Get Started</button>
-        </div>
-      </section>
+      {isLoggedIn ? (
+        <main id="technologies" className="technologies-section">
+          <div className="section-container">
+            <h1 className="section-title">Featured Technologies</h1>
+            <p className="section-subtitle">
+              Discover the powerful tools and frameworks we use
+            </p>
 
-      {/* Technologies Section */}
-      <section id="technologies" className="technologies-section">
-        <div className="section-container">
-          <h2 className="section-title">Featured Technologies</h2>
-          <p className="section-subtitle">
-            Discover the powerful tools and frameworks we use
-          </p>
-
-          <div className="cards-grid">
-            {technologies.map((tech) => (
-              <div
-                key={tech.id}
-                className={`technology-card ${hoveredCard === tech.id ? 'active' : ''}`}
-                onMouseEnter={() => setHoveredCard(tech.id)}
-                onMouseLeave={() => setHoveredCard(null)}
-                style={{
-                  '--card-color': tech.color,
-                }}
-              >
-                <div className="card-icon">{tech.icon}</div>
-                <h3 className="card-title">{tech.name}</h3>
-                <p className="card-description">{tech.description}</p>
-                <div className="card-footer">
-                  <a href="#" className="learn-more">
-                    Learn More →
-                  </a>
-                </div>
-              </div>
-            ))}
+            <div className="cards-grid">
+              {technologies.map((tech) => (
+                <Link
+                  key={tech.id}
+                  to={`/technologies/${tech.id}/${tech.defaultTopicId || tech.topics[0].id}`}
+                  className="technology-card"
+                  style={{
+                    '--card-color': tech.color,
+                  }}
+                >
+                  <div className="card-icon">{tech.icon}</div>
+                  <h2 className="card-title">{tech.name}</h2>
+                  <p className="card-description">{tech.description}</p>
+                  <div className="card-footer">
+                    <span className="learn-more">
+                      Learn More →
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </main>
+      ) : (
+        <main id="about" className="welcome-section">
+          <div className="welcome-content">
+            {location.state?.message && <p className="logout-message" role="status">{location.state.message}</p>}
+            <h1>Welcome to My-Tech</h1>
+            <p>Explore modern technologies and build amazing applications.</p>
+            <Link to="/signup" className="welcome-button">Get Started</Link>
+            <p className="welcome-login">Already have an account? <Link to="/login">Log in</Link></p>
+          </div>
+        </main>
+      )}
 
       {/* Footer */}
       <footer className="footer">

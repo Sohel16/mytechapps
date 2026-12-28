@@ -118,7 +118,7 @@ function FeedbackForm() {
         {token && (
           <p className="logged-in-info">
             Submitting as: <strong>{user.name || user.email}</strong> | 
-            <Link to="/dashboard" className="dashboard-link">Go to Dashboard</Link>
+            <Link to="/" className="dashboard-link">Explore Technologies</Link>
           </p>
         )}
 

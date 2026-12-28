@@ -29,8 +29,7 @@ function SignupForm() {
         // Save token and user to localStorage
         localStorage.setItem('token', data.token)
         localStorage.setItem('user', JSON.stringify(data.user))
-        // Redirect to dashboard
-        navigate('/dashboard')
+        navigate('/', { replace: true })
       } else {
         setError(data.message || 'Error creating account')
       }
