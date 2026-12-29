@@ -99,3 +99,14 @@ docker exec -it my_tech_db psql -U postgres -d my_tech_db -f setup.sql
 4. Frontend (already running) will connect to backend
 5. Test signup/login/feedback!
 
+## Password reset
+
+For an existing database, run `migrations/add_password_reset_tokens.sql` once.
+New databases get this table from `setup.sql`.
+
+Configure `FRONTEND_URL` to the public frontend origin, and set `SMTP_HOST`,
+`SMTP_PORT` (default 587), `SMTP_SECURE` (`true` for implicit TLS),
+`SMTP_FROM`, and, if required by the server, `SMTP_USER` and `SMTP_PASS`.
+The backend sends reset links by email; links expire after 30 minutes and can
+only be used once. Password reset is unavailable until SMTP is configured.
+

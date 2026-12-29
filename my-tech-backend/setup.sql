@@ -19,6 +19,12 @@ CREATE TABLE feedback (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE password_reset_tokens (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  token_hash CHAR(64) UNIQUE NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL
+);
+
 CREATE INDEX idx_users_email ON users(email);
 CREATE INDEX idx_feedback_user_id ON feedback(user_id);
 
