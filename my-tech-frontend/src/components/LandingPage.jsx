@@ -75,7 +75,7 @@ function LandingPage() {
         <main id="about" className="welcome-section">
           <div className="welcome-content">
             {location.state?.message && <p className="logout-message" role="status">{location.state.message}</p>}
-            <h1>Welcome to My-Tech</h1>
+            <h1>Welcome to Mohammad's-Tech</h1>
             <p>Explore modern technologies and build amazing applications.</p>
             <Link to="/signup" className="welcome-button">Get Started</Link>
             <p className="welcome-login">Already have an account? <Link to="/login">Log in</Link></p>

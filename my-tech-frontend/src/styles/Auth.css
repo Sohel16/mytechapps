@@ -5,17 +5,19 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f3f8f5, #e4efe9);
+  color-scheme: light;
   padding: 20px;
 }
 
 .auth-box {
   background: white;
-  padding: 40px;
+  padding: 20px;
   border-radius: 15px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid #dce7e1;
+  box-shadow: 0 16px 40px rgba(36, 59, 57, 0.08);
   width: 100%;
-  max-width: 450px;
+  max-width: 320px;
   animation: slideUp 0.4s ease-out;
 }
 
@@ -32,29 +34,32 @@
 
 .auth-box h2 {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 14px;
   color: #333;
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 600;
 }
 
-.form-group {
-  margin-bottom: 20px;
+.auth-box .form-group {
+  margin-bottom: 10px;
 }
 
-.form-group label {
+.auth-box .form-group label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   color: #333;
   font-weight: 500;
   font-size: 14px;
 }
 
-.form-group input {
+.auth-box .form-group input {
   width: 100%;
-  padding: 12px 15px;
-  border: 2px solid #e0e0e0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid #d9e3de;
   border-radius: 8px;
+  background: #fff;
+  color: #243b39;
   font-size: 14px;
   font-family: Arial, sans-serif;
   transition: all 0.3s;
@@ -63,8 +68,8 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+  border-color: #4b7a72;
+  box-shadow: 0 0 0 3px rgba(75, 122, 114, 0.16);
 }
 
 .form-group input:disabled {
@@ -75,8 +80,9 @@
 
 button[type="submit"] {
   width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 44px;
+  padding: 10px 14px;
+  background: #315d5b;
   color: white;
   border: none;
   border-radius: 8px;
@@ -84,12 +90,13 @@ button[type="submit"] {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  margin-top: 10px;
+  margin-top: 4px;
 }
 
 button[type="submit"]:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  background: #244947;
+  box-shadow: 0 8px 18px rgba(36, 73, 71, 0.18);
 }
 
 button[type="submit"]:active:not(:disabled) {
@@ -102,13 +109,13 @@ button[type="submit"]:disabled {
 }
 
 .error-message {
-  background: #fee;
-  color: #c33;
+  background: #fff3f1;
+  color: #963b35;
   padding: 12px 15px;
   border-radius: 8px;
   margin-bottom: 20px;
   text-align: center;
-  border-left: 4px solid #c33;
+  border-left: 4px solid #b25d53;
   animation: shake 0.3s ease-in-out;
 }
 
@@ -119,51 +126,51 @@ button[type="submit"]:disabled {
 }
 
 .success-message {
-  background: #efe;
-  color: #3c3;
+  background: #edf7f0;
+  color: #276343;
   padding: 12px 15px;
   border-radius: 8px;
   margin-bottom: 20px;
   text-align: center;
-  border-left: 4px solid #3c3;
+  border-left: 4px solid #659c78;
 }
 
 .auth-box p {
   text-align: center;
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 13px;
   color: #666;
 }
 
 .auth-box p.auth-link {
-  margin-top: 15px;
+  margin-top: 8px;
 }
 
 .auth-box a {
-  color: #667eea;
+  color: #315d5b;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.3s;
 }
 
 .auth-box a:hover {
-  color: #764ba2;
+  color: #244947;
   text-decoration: underline;
 }
 
 /* Responsive */
 @media (max-width: 600px) {
   .auth-box {
-    padding: 30px 20px;
+    padding: 20px;
   }
 
   .auth-box h2 {
-    font-size: 24px;
-    margin-bottom: 25px;
+    font-size: 20px;
+    margin-bottom: 14px;
   }
 
-  .form-group input {
-    padding: 10px 12px;
+  .auth-box .form-group input {
+    padding: 8px 10px;
     font-size: 16px;
   }
 

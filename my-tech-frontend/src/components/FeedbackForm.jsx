@@ -105,7 +105,7 @@ function FeedbackForm() {
               onChange={(e) => setMessage(e.target.value)}
               required
               placeholder="Share your thoughts, suggestions, or issues..."
-              rows="6"
+              rows="4"
               disabled={loading}
             />
           </div>

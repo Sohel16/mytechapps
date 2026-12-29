@@ -8,7 +8,7 @@ export const technologies = [
     name: 'React.js',
     icon: '⚛️',
     description: 'A JavaScript library for building user interfaces with component-based architecture',
-    color: '#61dafb',
+    color: '#266a7a',
     docsUrl: 'https://react.dev/learn',
     topics: reactTopics,
   },
@@ -17,7 +17,7 @@ export const technologies = [
     name: 'Node.js',
     icon: '🟢',
     description: 'JavaScript runtime built on Chrome V8 engine for building scalable server-side applications',
-    color: '#68a063',
+    color: '#426c4d',
     docsUrl: 'https://nodejs.org/en/learn',
     topics: [
       {
@@ -42,7 +42,7 @@ export const technologies = [
     name: 'JavaScript',
     icon: '🟨',
     description: 'A programming language for creating interactive websites and applications',
-    color: '#b45309',
+    color: '#8a5a20',
     docsUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide',
     exampleInstructions: 'Run this example in your browser’s developer console:',
     topics: javascriptTopics,
@@ -52,7 +52,7 @@ export const technologies = [
     name: 'Hosting & Deployment',
     icon: '☁️',
     description: 'Step-by-step guides to deploy and operate full-stack apps on Railway and AWS',
-    color: '#4f46e5',
+    color: '#526a83',
     docsUrl: 'https://docs.railway.com/deployments/monorepo',
     resourceLabel: 'Read the provider documentation ↗',
     defaultTopicId: 'aws-overview',
@@ -75,7 +75,7 @@ export const technologies = [
     name: 'Python',
     icon: '🐍',
     description: 'A versatile programming language for backend development, data science, and automation',
-    color: '#3776ab',
+    color: '#426987',
     docsUrl: 'https://docs.python.org/3/tutorial/',
     topics: [
       {

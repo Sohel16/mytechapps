@@ -1,8 +1,8 @@
 .technology-page,
 .technology-not-found {
   min-height: 100vh;
-  background: #f8fafc;
-  color: #1e293b;
+  background: #f5f8f6;
+  color: #243b39;
   text-align: left;
 }
 
@@ -14,7 +14,7 @@
   flex-wrap: wrap;
   padding: 1.25rem 2rem;
   background: white;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dce7e1;
 }
 
 .technology-header-navigation,
@@ -27,14 +27,14 @@
 
 .technology-groups {
   padding-left: 0.75rem;
-  border-left: 1px solid #e2e8f0;
+  border-left: 1px solid #dce7e1;
   gap: 0.25rem;
 }
 
 .technology-group-link {
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  color: #475569;
+  color: #526663;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -42,18 +42,18 @@
 
 .technology-group-link:hover,
 .technology-group-link.is-active {
-  background: #eef2ff;
-  color: #4338ca;
+  background: #e7f1ec;
+  color: #244947;
 }
 
 .technology-group-link:focus-visible {
-  outline: 2px solid #4f46e5;
+  outline: 2px solid #315d5b;
   outline-offset: 2px;
 }
 
 .technology-home,
 .technology-not-found a {
-  color: #4f46e5;
+  color: #315d5b;
   font-weight: 600;
   text-decoration: none;
 }
@@ -61,7 +61,7 @@
 .technology-brand {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #4f46e5;
+  color: #315d5b;
 }
 
 .technology-layout {
@@ -73,7 +73,7 @@
 .technology-sidebar {
   padding: 2rem 1.25rem;
   background: #fff;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid #dce7e1;
 }
 
 .technology-sidebar-heading {
@@ -89,7 +89,7 @@
 
 .technology-label,
 .technology-nav-title {
-  color: #64748b;
+  color: #526663;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -98,7 +98,7 @@
 
 .technology-sidebar-heading h1 {
   margin: 0.25rem 0 0;
-  color: #1e293b;
+  color: #243b39;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: normal;
@@ -114,15 +114,15 @@
   gap: 0.75rem;
   padding: 0.8rem 0.75rem;
   border-radius: 8px;
-  color: #475569;
+  color: #526663;
   font-size: 0.9rem;
   text-decoration: none;
 }
 
 .technology-topic-link:hover,
 .technology-topic-link.is-active {
-  background: #eef2ff;
-  color: #4338ca;
+  background: #e7f1ec;
+  color: #244947;
 }
 
 .technology-topic-link.is-active {
@@ -144,7 +144,7 @@
 
 .technology-breadcrumb {
   margin-bottom: 2rem;
-  color: #64748b;
+  color: #526663;
   font-size: 0.85rem;
 }
 
@@ -152,14 +152,14 @@
   max-width: 720px;
   padding: clamp(1.5rem, 4vw, 3rem);
   background: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dce7e1;
   border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 8px 24px rgba(36, 59, 57, 0.04);
 }
 
 .technology-article h2 {
   margin: 0.75rem 0 1.25rem;
-  color: #1e293b;
+  color: #243b39;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 750;
 }
@@ -167,7 +167,7 @@
 .technology-description,
 .technology-example p,
 .technology-resource p {
-  color: #475569;
+  color: #526663;
   line-height: 1.8;
 }
 
@@ -180,13 +180,13 @@
 .technology-example h3,
 .technology-guide h3 {
   margin: 0 0 0.5rem;
-  color: #1e293b;
+  color: #243b39;
 }
 
 .technology-guide ol {
   margin: 0;
   padding-left: 1.5rem;
-  color: #475569;
+  color: #526663;
   line-height: 1.8;
 }
 
@@ -200,8 +200,8 @@
   margin: 1rem 0 0;
   padding: 1.25rem;
   border-radius: 10px;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #edf3ef;
+  color: #243b39;
   font-size: 0.85rem;
   line-height: 1.6;
   tab-size: 2;
@@ -221,19 +221,19 @@
   margin-top: 2.5rem;
   padding: 1.5rem;
   border-radius: 10px;
-  background: #f5f3ff;
+  background: #edf5f1;
 }
 
 .technology-resource h3 {
   margin: 0 0 0.5rem;
-  color: #312e81;
+  color: #244947;
 }
 
 .technology-resource a,
 .technology-next {
   display: inline-block;
   margin-top: 1rem;
-  color: #4f46e5;
+  color: #315d5b;
   font-weight: 700;
 }
 
@@ -247,7 +247,7 @@
 }
 
 .technology-not-found h1 {
-  color: #1e293b;
+  color: #243b39;
 }
 
 .technology-not-found p {
@@ -266,7 +266,7 @@
   .technology-sidebar {
     padding: 1.25rem;
     border-right: 0;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dce7e1;
   }
 
   .technology-sidebar-heading {
@@ -277,10 +277,10 @@
     display: block;
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #c7d2fe;
+    border: 1px solid #c6dcd0;
     border-radius: 8px;
-    background: #eef2ff;
-    color: #4338ca;
+    background: #e7f1ec;
+    color: #244947;
     font: inherit;
     font-weight: 700;
     text-align: left;
