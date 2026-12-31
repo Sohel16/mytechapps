@@ -76,6 +76,7 @@ function TechnologyPage() {
             id="technology-topics"
             className={`technology-topics ${menuOpen ? 'is-open' : ''}`}
             aria-label={`${technology.name} topics`}
+            tabIndex={0}
           >
             <p className="technology-nav-title">Topics</p>
             {visibleTopics.map((item, index) => (

@@ -71,6 +71,13 @@
 }
 
 .technology-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: 100vh;
   padding: 2rem 1.25rem;
   background: #fff;
   border-right: 1px solid #dce7e1;
@@ -78,6 +85,7 @@
 
 .technology-sidebar-heading {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 2.5rem;
@@ -106,6 +114,17 @@
 
 .technology-nav-title {
   margin: 0 0 0.75rem 0.75rem;
+}
+
+.technology-topics {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.technology-topics:focus-visible {
+  outline: 2px solid #315d5b;
+  outline-offset: -2px;
 }
 
 .technology-topic-link {
@@ -264,6 +283,9 @@
   }
 
   .technology-sidebar {
+    position: static;
+    display: block;
+    max-height: none;
     padding: 1.25rem;
     border-right: 0;
     border-bottom: 1px solid #dce7e1;
@@ -289,6 +311,7 @@
 
   .technology-topics {
     display: none;
+    max-height: min(50vh, 24rem);
     margin-top: 1rem;
   }
 

@@ -1,6 +1,8 @@
 import { reactTopics } from './reactTopics'
 import { javascriptTopics } from './javascriptTopics'
 import { hostingTopics } from './hostingTopics'
+import { nodeTopics } from './nodeTopics'
+import { dataEngineeringTopics } from './dataEngineeringTopics'
 
 export const technologies = [
   {
@@ -19,23 +21,17 @@ export const technologies = [
     description: 'JavaScript runtime built on Chrome V8 engine for building scalable server-side applications',
     color: '#426c4d',
     docsUrl: 'https://nodejs.org/en/learn',
-    topics: [
-      {
-        id: 'introduction',
-        title: 'Introduction',
-        content: 'Node.js runs JavaScript outside the browser. It is commonly used to build web servers, command-line tools, and applications that work with files or databases.',
-      },
-      {
-        id: 'modules-and-packages',
-        title: 'Modules and packages',
-        content: 'Modules organize code into reusable files. npm manages packages and records a project’s dependencies and scripts in package.json.',
-      },
-      {
-        id: 'building-an-api',
-        title: 'Building an API',
-        content: 'An API receives requests and sends responses. In an Express application, routes map HTTP methods and paths to functions that handle each request.',
-      },
-    ],
+    exampleInstructions: 'Save the example as a .mjs file and run it with Node.js unless the lesson says otherwise:',
+    topics: nodeTopics,
+  },
+  {
+    id: 'data-engineering',
+    name: 'Data Engineering',
+    icon: '🗂️',
+    description: 'Learn to build reliable data pipelines, warehouses, and analytics systems',
+    color: '#695a87',
+    docsUrl: 'https://www.postgresql.org/docs/current/tutorial.html',
+    topics: dataEngineeringTopics,
   },
   {
     id: 'javascript',
